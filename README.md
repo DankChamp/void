@@ -127,7 +127,7 @@ and job. A separate second brain is planned to connect them without collapsing t
 
 ```txt
 languages   Python · JSON · Rust · Bash · HTML/CSS · a bit of TypeScript
-systems     Void Linux · runit · XBPS · musl · GTK 4 · Docker
+systems     Void Linux · runit · XBPS · glibc · GTK 4 · Docker
 ai          Ollama · local LLMs · tool calling · agents · RAG · neural networks
 backend     FastAPI · SQLite · Firebase · Supabase · JSON
 frontend    HTMX · HTML · CSS
