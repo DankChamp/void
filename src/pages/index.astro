@@ -4,116 +4,447 @@ import Layout from '../layouts/Layout.astro';
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 const asset = (p: string) => `${BASE === '/' ? '' : BASE}/${p}`;
 
-const systems = [
+const stats = [
+  { value: 11, suffix: '', label: 'public repos', note: 'shipped and inspectable' },
+  { value: 3, suffix: '', label: 'local agents', note: 'Emma · Luna · Aqua' },
+  { value: 13, suffix: '+', label: 'AI providers', note: 'audited by modeldoctor' },
+  { value: 4, suffix: '', label: 'memory tiers', note: 'inside Emma' },
+];
+
+const skills = [
   {
-    name: 'Emma',
-    kind: 'personal AI OS',
-    desc: 'Orchestration, tiered memory, voice, scheduling. The interface, not a chat window.',
-    stack: 'Python · FastAPI · Ollama · Vosk',
-    url: 'https://github.com/PX-VOID/emma',
+    glyph: '◈',
+    title: 'AI systems',
+    desc: 'Agent loops, tool calling, tiered memory, RAG and voice — running on hardware I own.',
+    items: [
+      ['Ollama / local LLMs', 'core', 4],
+      ['Agent orchestration', 'core', 4],
+      ['Tool calling + sessions', 'core', 4],
+      ['RAG / vector search', 'working', 3],
+    ],
+    proof: [
+      ['Emma', 'https://github.com/PX-VOID/emma'],
+      ['Luna', 'https://github.com/PX-VOID/luna'],
+      ['Aqua', 'https://github.com/PX-VOID/aqua'],
+    ],
   },
   {
-    name: 'Luna',
-    kind: 'coding agent',
-    desc: 'Tool calling, sessions, local-first. A harness built around how I actually work.',
-    stack: 'Python · SQLite · LLM APIs',
-    url: 'https://github.com/PX-VOID/luna',
+    glyph: '⌘',
+    title: 'Linux + systems',
+    desc: 'A personal Void Linux build, runit services, XBPS, kernel-level curiosity and native tooling.',
+    items: [
+      ['Void Linux / runit / XBPS', 'core', 4],
+      ['Linux internals', 'working', 3],
+      ['GTK 4 / libadwaita', 'working', 3],
+      ['Docker / Btrfs snapshots', 'working', 3],
+    ],
+    proof: [
+      ['Nebula', 'https://github.com/PX-VOID/nebula-gtk'],
+      ['personal OS', 'https://github.com/PX-VOID/void'],
+    ],
   },
   {
-    name: 'Aqua',
-    kind: 'research → automation',
-    desc: 'Document ingestion and study tooling, moving toward an automation engine.',
-    stack: 'Python · ChromaDB',
-    url: 'https://github.com/PX-VOID/aqua',
+    glyph: '▤',
+    title: 'Backend + data',
+    desc: 'APIs and persistence for agent systems, provider integrations and multi-user tools.',
+    items: [
+      ['FastAPI', 'core', 4],
+      ['SQLite / SQLAlchemy', 'core', 4],
+      ['Postgres / Supabase', 'working', 3],
+      ['Firebase / Node.js', 'working', 3],
+    ],
+    proof: [
+      ['Emma API', 'https://github.com/PX-VOID/emma'],
+      ['modeldoctor', 'https://github.com/PX-VOID/modeldoctor'],
+      ['DevPair', 'https://github.com/PX-VOID/dev-pair'],
+    ],
   },
   {
-    name: 'Nebula',
-    kind: 'systems tooling',
-    desc: 'A native GTK4 frontend for XBPS. Package management that belongs on Void.',
-    stack: 'Rust · GTK 4 · libadwaita',
-    url: 'https://github.com/PX-VOID/nebula-gtk',
+    glyph: '◐',
+    title: 'Frontend + realtime',
+    desc: 'Static-first interfaces, motion with restraint, and realtime communication that actually works.',
+    items: [
+      ['Astro / Tailwind', 'working', 3],
+      ['HTML / CSS / JavaScript', 'core', 4],
+      ['HTMX', 'working', 3],
+      ['WebRTC / Firebase', 'working', 3],
+    ],
+    proof: [
+      ['this site', 'https://github.com/PX-VOID/void'],
+      ['DevPair', 'https://github.com/PX-VOID/dev-pair'],
+      ['ntxt', 'https://github.com/PX-VOID'],
+    ],
   },
   {
-    name: 'ntxt',
-    kind: 'realtime comms',
-    desc: 'Two-person messaging with presence, voice, and video. Built for one conversation.',
-    stack: 'JavaScript · Firebase · WebRTC',
-    url: null,
+    glyph: '⟡',
+    title: 'Systems programming',
+    desc: 'Rust and GTK when the job needs a native process, not another Electron window.',
+    items: [
+      ['Rust', 'working', 3],
+      ['GTK 4 / libadwaita', 'working', 3],
+      ['XBPS integration', 'working', 3],
+      ['Process + snapshot control', 'working', 3],
+    ],
+    proof: [['Nebula', 'https://github.com/PX-VOID/nebula-gtk']],
   },
   {
-    name: 'DevPair',
-    kind: 'collaboration',
-    desc: 'Shared task board and AI pair programming for a small team.',
-    stack: 'HTML · JavaScript · PHP · Groq',
-    url: 'https://github.com/PX-VOID/dev-pair',
+    glyph: '⌬',
+    title: 'Research + extraction',
+    desc: 'Turning messy sources into grounded notes, quizzes and structured knowledge — without giving a model authority over the source.',
+    items: [
+      ['Transcript-first extraction', 'core', 4],
+      ['Document ingestion', 'core', 4],
+      ['Vector search / ONNX', 'working', 3],
+      ['Strict typing + offline tests', 'working', 3],
+    ],
+    proof: [
+      ['VOID OSINT', 'https://github.com/PX-VOID/VOID-OSINT-extractor'],
+      ['Aqua', 'https://github.com/PX-VOID/aqua'],
+    ],
   },
 ];
 
-const stack = [
-  ['languages', 'Python · JSON · Rust · Bash · HTML/CSS · a bit of TypeScript'],
-  ['systems', 'personal Linux · Void Linux minimal base · Linux kernel · GTK 4 · Docker'],
-  ['ai', 'Ollama · local LLMs · tool calling · agents · RAG · neural networks'],
-  ['backend', 'FastAPI · SQLite · Firebase · Supabase · JSON'],
-  ['frontend', 'HTMX · HTML · CSS'],
-  ['hardware', 'ThinkPad T490 · ESP32 · Arduino · Raspberry Pi · LoRa'],
+const toolbox = [
+  'Python',
+  'Rust',
+  'JavaScript',
+  'TypeScript',
+  'Bash',
+  'SQL',
+  'HTML/CSS',
+  'PHP',
+  'FastAPI',
+  'SQLAlchemy',
+  'SQLite',
+  'Postgres',
+  'Supabase',
+  'Firebase',
+  'Node.js',
+  'Astro',
+  'Tailwind',
+  'HTMX',
+  'Ollama',
+  'ChromaDB',
+  'ONNX',
+  'Vosk',
+  'Piper',
+  'WebRTC',
+  'GTK 4',
+  'libadwaita',
+  'XBPS',
+  'runit',
+  'Btrfs',
+  'Docker',
+  'ESP32',
+  'Arduino',
+  'Raspberry Pi',
+  'LoRa',
+];
+
+const systems = [
+  {
+    n: '01',
+    name: 'Emma',
+    kind: 'personal AI OS',
+    status: 'active',
+    desc: 'Planning, scheduling, voice and a 4-tier memory. The interface to a local AI ecosystem, not another chat window.',
+    points: [
+      '4-tier memory: working → episodic → semantic → archive',
+      'Offline voice loop with Vosk + Piper',
+      'FastAPI orchestration over Ollama',
+      'MIT licensed, inspectable end to end',
+    ],
+    stack: ['Python', 'FastAPI', 'Ollama', 'Vosk', 'SQLite'],
+    url: 'https://github.com/PX-VOID/emma',
+    stars: 3,
+  },
+  {
+    n: '02',
+    name: 'Luna',
+    kind: 'coding agent',
+    status: 'active',
+    desc: 'A coding and software-engineering agent built around how I actually work: tool calling, session state, local-first.',
+    points: [
+      'Tool calling + agent orchestration',
+      'Persistent sessions with SQLAlchemy',
+      'Provider-agnostic model configuration',
+      'MIT licensed',
+    ],
+    stack: ['Python', 'SQLAlchemy', 'LLM APIs'],
+    url: 'https://github.com/PX-VOID/luna',
+    stars: 2,
+  },
+  {
+    n: '03',
+    name: 'Aqua',
+    kind: 'research + study',
+    status: 'active',
+    desc: 'Research and study assistant: quizzes, knowledge capture and literature review, hosted locally and privacy-first.',
+    points: [
+      'Document ingestion + chunking',
+      'Vector search with ChromaDB',
+      'Quiz + recall generation',
+      'ONNX local inference',
+    ],
+    stack: ['Python', 'ChromaDB', 'ONNX'],
+    url: 'https://github.com/PX-VOID/aqua',
+    stars: 2,
+  },
+  {
+    n: '04',
+    name: 'Nebula',
+    kind: 'linux systems tooling',
+    status: 'active',
+    desc: 'A native GTK4/libadwaita frontend for XBPS, with Waypoint/Btrfs snapshots so package changes are reversible.',
+    points: [
+      'Rust + GTK 4 / libadwaita',
+      'Wraps XBPS transactions',
+      'Waypoint / Btrfs snapshot + rollback',
+      'Designed for Void Linux',
+    ],
+    stack: ['Rust', 'GTK 4', 'libadwaita', 'XBPS', 'Btrfs'],
+    url: 'https://github.com/PX-VOID/nebula-gtk',
+    stars: 2,
+  },
+  {
+    n: '05',
+    name: 'VOID OSINT',
+    kind: 'extraction workspace',
+    status: 'active',
+    desc: 'A workspace of OSINT extraction tools. Transcript-first, source-grounded knowledge extraction with one launcher and one environment.',
+    points: [
+      'The transcript is the source of truth',
+      'Models process — they never become the authority',
+      'uv workspace · ruff · mypy --strict',
+      'SQLite state + offline-safe tests',
+    ],
+    stack: ['Python', 'uv', 'SQLite', 'ruff', 'mypy'],
+    url: 'https://github.com/PX-VOID/VOID-OSINT-extractor',
+    stars: 1,
+  },
+  {
+    n: '06',
+    name: 'modeldoctor',
+    kind: 'AI provider audit',
+    status: 'shipped',
+    desc: 'Probe any AI provider key: list every accessible model with context and pricing, then verify each one with a live 1-token call.',
+    points: [
+      '13+ providers incl. OpenAI, Anthropic, Gemini',
+      'Live latency + test-cost estimates',
+      'CLI and local web UI',
+      'Keys stay between you and the provider',
+    ],
+    stack: ['Node.js', 'CLI', 'REST', 'Web UI'],
+    url: 'https://github.com/PX-VOID/modeldoctor',
+    stars: 1,
+  },
+  {
+    n: '07',
+    name: 'DevPair',
+    kind: 'realtime collaboration',
+    status: 'shipped',
+    desc: 'Collaborative coding for a small team: real-time pairing, shared sessions and an AI pair programmer.',
+    points: [
+      'Real-time session sharing',
+      'Shared task board',
+      'Groq-backed pair programming',
+      'MIT licensed',
+    ],
+    stack: ['HTML', 'JavaScript', 'PHP', 'Groq'],
+    url: 'https://github.com/PX-VOID/dev-pair',
+    stars: 4,
+  },
+  {
+    n: '08',
+    name: 'ntxt',
+    kind: 'private comms',
+    status: 'private',
+    desc: 'Two-person realtime comms with presence, voice and video. Built for one conversation, not a feed.',
+    points: [
+      'WebRTC voice + video',
+      'Firebase presence + signalling',
+      'Private by design',
+      'Not a social network',
+    ],
+    stack: ['JavaScript', 'Firebase', 'WebRTC'],
+    url: null,
+    stars: null,
+  },
+];
+
+const cases = [
+  {
+    n: '01',
+    title: 'Four tiers, one local brain',
+    desc: 'Emma is not a chat window. Every request is routed through a memory hierarchy so context survives sessions without stuffing the entire history into a prompt.',
+    flow: [
+      ['01', 'request', 'voice / text / schedule'],
+      ['02', 'router', 'intent + context'],
+      ['03', 'memory', 'working · episodic · semantic · archive'],
+      ['04', 'tools', 'local models + system actions'],
+    ],
+    metrics: [
+      ['4', 'memory tiers'],
+      ['100%', 'local inference'],
+      ['1', 'ThinkPad'],
+      ['MIT', 'license'],
+    ],
+    stack: ['Python', 'FastAPI', 'Ollama', 'Vosk', 'SQLite'],
+    url: 'https://github.com/PX-VOID/emma',
+  },
+  {
+    n: '02',
+    title: 'Package management that can undo itself',
+    desc: 'Nebula puts a native GTK4 face on XBPS and pairs every transaction with a Waypoint/Btrfs snapshot. A bad upgrade becomes a rollback, not a rebuild.',
+    flow: [
+      ['01', 'GTK 4 UI', 'native, libadwaita'],
+      ['02', 'XBPS', 'transaction plan'],
+      ['03', 'snapshot', 'Waypoint + Btrfs'],
+      ['04', 'rollback', 'restore a known state'],
+    ],
+    metrics: [
+      ['Rust', 'language'],
+      ['GTK 4', 'toolkit'],
+      ['Btrfs', 'snapshots'],
+      ['Waypoint', 'integration'],
+    ],
+    stack: ['Rust', 'GTK 4', 'libadwaita', 'XBPS', 'Btrfs'],
+    url: 'https://github.com/PX-VOID/nebula-gtk',
+  },
+  {
+    n: '03',
+    title: 'The transcript is the source of truth',
+    desc: 'A transcript-first extraction workspace. Multiple models can read a source, but none of them gets to be the authority on what it said. Every claim stays anchored to the text.',
+    flow: [
+      ['01', 'source', 'video / audio'],
+      ['02', 'transcript', 'canonical record'],
+      ['03', 'extract', 'multi-model pass'],
+      ['04', 'claims', 'source-grounded output'],
+    ],
+    metrics: [
+      ['Python 3.11+', 'runtime'],
+      ['uv', 'workspace'],
+      ['mypy --strict', 'typing'],
+      ['offline', 'test suite'],
+    ],
+    stack: ['Python', 'uv', 'SQLite', 'ruff', 'mypy'],
+    url: 'https://github.com/PX-VOID/VOID-OSINT-extractor',
+  },
+];
+
+const marqueeRows = [
+  ['Python', 'Rust', 'JavaScript', 'TypeScript', 'Bash', 'SQL', 'HTML / CSS', 'PHP'],
+  ['FastAPI', 'SQLAlchemy', 'SQLite', 'Postgres', 'Supabase', 'Firebase', 'Node.js', 'Astro', 'Tailwind', 'HTMX'],
+  ['Ollama', 'ChromaDB', 'ONNX', 'Vosk', 'Piper', 'WebRTC', 'GTK 4', 'libadwaita', 'XBPS', 'runit', 'Btrfs', 'Docker', 'ESP32', 'Raspberry Pi', 'LoRa'],
 ];
 
 const timeline = [
   ['now', 'VOIDX branch of PX', 'Building the operating layer, the agents, and the people around them.'],
   ['now', 'PX · III', 'Recombination planned with the other half of PX after a 2.5-year split.'],
-  ['recent', 'Local-first AI ecosystem', 'Emma, Luna, and Aqua running on one ThinkPad instead of a rented server.'],
-  ['recent', 'Nebula', 'GTK4/libadwaita package manager for Void Linux.'],
+  ['now', 'modeldoctor', 'A provider-key audit tool covering 13+ AI providers, shipped as CLI and local web UI.'],
+  ['recent', 'VOID OSINT extractor', 'Transcript-first, source-grounded extraction workspace with strict typing and offline tests.'],
+  ['recent', 'Local-first AI ecosystem', 'Emma, Luna and Aqua running on one ThinkPad instead of a rented server.'],
+  ['recent', 'Nebula', 'GTK4/libadwaita XBPS frontend with Waypoint/Btrfs snapshot rollback.'],
   ['earlier', 'PX Organization', 'Two founders, one organization, grown from PS Foundation.'],
   ['earlier', 'Void Linux', 'runit + XBPS as the daily driver. The start of caring about internals.'],
 ];
+
+const principles = [
+  ['Question what exists.', 'Age, popularity and authority are not arguments.'],
+  ['Understand before expanding.', 'Small working parts before enormous architectures.'],
+  ['Build alternatives.', 'When a tool refuses to be understood, investigate what it replaced.'],
+  ['Make privacy structural.', 'Not a promise — a property of the system.'],
+  ['Separate identity from contribution.', 'The work should be able to speak first.'],
+  ['Design for continuity.', 'A system that dies with its creator was a demo.'],
+  ['Build without guaranteed meaning.', 'The absence of universal purpose does not prevent deliberate creation.'],
+];
 ---
 
-<Layout title="VOID — student, systems builder, co-founder of PX">
+<Layout
+  title="VOID — systems builder, local-first AI, co-founder of PX"
+  description="VOID — student, systems builder, co-founder of PX. Local-first AI agents, Linux internals, Rust, GTK4 and realtime web. See the systems, skills and proof."
+>
   <!-- hero -->
-  <section class="wrap flex min-h-[86vh] flex-col justify-center py-24">
-    <div class="reveal">
-      <div class="mb-8 flex items-center gap-3">
-        <span class="h-px w-8 bg-[var(--accent)]"></span>
-        <span class="label">x in the void</span>
+  <section class="hero" data-reveal="scale">
+    <div class="orb orb-a" aria-hidden="true"></div>
+    <div class="orb orb-b" aria-hidden="true"></div>
+    <div class="hero-ghost" aria-hidden="true">VOID</div>
+
+    <div class="wrap hero-inner">
+      <div class="hero-kicker">
+        <span class="live-dot"></span>
+        <span>student · systems builder · co-founder</span>
+        <span class="text-[var(--line-strong)]">/</span>
+        <span>local-first, on purpose</span>
       </div>
 
-      <h1 class="font-mono text-[19vw] font-bold leading-[0.82] tracking-[0.02em] sm:text-[13rem]">
-        VOID<span class="text-[var(--accent)]">.</span>
+      <h1 class="hero-title">
+        <span class="hero-word">VOID</span><span class="hero-dot">.</span>
       </h1>
 
-      <div class="mt-8 max-w-xl">
-        <p class="text-lg text-[var(--fg-2)] sm:text-xl">
-          Student. Systems builder. Co-founder of <strong class="font-normal text-[var(--fg)]">PX</strong> and head of
-          <strong class="font-normal text-[var(--fg)]">VOIDX</strong> — one of its two halves.
+      <div class="mt-9 max-w-2xl">
+        <p class="hero-lead">
+          I build <em>local-first AI systems</em>, <em>Linux tooling</em> and <em>interfaces that stay out of the
+          way</em>. Co-founder of PX, head of VOIDX, head of web development at BroniqLabs.
         </p>
       </div>
 
-      <div class="mt-10 flex flex-wrap items-center gap-3">
-        <a href="#systems" class="btn">systems</a>
-        <a href="https://broniqlabs.com" target="_blank" rel="noopener" class="btn-ghost">broniq labs</a>
-        <a href="https://voidx-e4d9e.web.app" target="_blank" rel="noopener" class="btn-ghost">voidx</a>
+      <div class="hero-actions">
+        <a href="#skills" class="btn">explore the skills <span aria-hidden="true">↓</span></a>
+        <a href="#systems" class="btn-ghost">selected systems</a>
         <a href="https://github.com/PX-VOID" target="_blank" rel="noopener" class="btn-ghost">github</a>
-        <a href="mailto:px.void.00@gmail.com" class="btn-ghost">px.void.00@gmail.com</a>
+        <a href="mailto:px.void.00@gmail.com" class="btn-ghost">email</a>
       </div>
 
-      <div class="mt-16 grid max-w-2xl grid-cols-2 gap-px border border-[var(--line)] bg-[var(--line)] sm:grid-cols-4">
+      <dl class="hero-facts mt-12">
         {[
           ['role', 'co-founder'],
           ['org', 'PX / VOIDX'],
           ['os', 'personal linux'],
           ['focus', 'local-first ai'],
         ].map(([k, v]) => (
-          <div class="bg-[var(--bg)] px-4 py-4">
-            <div class="label mb-1">{k}</div>
-            <div class="font-mono text-xs text-[var(--fg)]">{v}</div>
+          <div class="hero-fact">
+            <dt>{k}</dt>
+            <dd>{v}</dd>
           </div>
         ))}
-      </div>
+      </dl>
 
-      <div class="mt-12 flex flex-wrap justify-center gap-3 border-t border-[var(--line)] pt-8 max-w-xl">
-        <a href="https://broniqlabs.com" target="_blank" rel="noopener" class="btn">broniq labs · head of web dev</a>
-        <a href="https://pxhyperclutch.site" target="_blank" rel="noopener" class="btn">pxhyperclutch.site · PX flagship</a>
-        <a href="https://voidx-e4d9e.web.app" target="_blank" rel="noopener" class="btn-ghost">voidx · official site</a>
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-6">
+        <div class="hero-ticker !mt-0 !border-0 !pt-0">
+          <span>currently</span>
+          <b>agent orchestration</b>
+          <span>/</span>
+          <b>Void Linux</b>
+          <span>/</span>
+          <b>Rust + GTK4</b>
+          <span>/</span>
+          <b>transcript-first extraction</b>
+        </div>
+        <a href="#about" class="scroll-cue">scroll to decode <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- stats -->
+  <section class="border-y border-[var(--line)] py-10" aria-label="At a glance">
+    <div class="wrap">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <span class="label">at a glance</span>
+        <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--fg-3)]">
+          pulled from github.com/PX-VOID · 11.2026
+        </span>
+      </div>
+      <div class="stat-grid" data-reveal>
+        {stats.map((s) => (
+          <div class="stat">
+            <div class="stat-value">
+              <span data-count={s.value} data-suffix={s.suffix}>0</span>
+            </div>
+            <div class="stat-label">{s.label}</div>
+            <p class="stat-note">{s.note}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -121,244 +452,602 @@ const timeline = [
   <!-- 01 about -->
   <section id="about" class="section">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="num">01</span>
-        <h2>whoami</h2>
+      <div class="section-head" data-reveal>
+        <div class="section-heading">
+          <span class="section-index">01</span>
+          <h2 class="section-title">whoami</h2>
+        </div>
+        <span class="section-note">the short version</span>
       </div>
 
-      <div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
-        <div class="prose-dim reveal">
-          <p>
-            I learn by <strong>building</strong> — working code first, theory second. I prefer lightweight,
-            inspectable, open systems over heavy defaults, and I would rather understand a mechanism than
-            accept it.
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div class="self-start lg:sticky lg:top-28" data-reveal="left">
+          <p class="label mb-5">operating principle</p>
+          <h3 class="display text-4xl text-[var(--fg)] sm:text-5xl">
+            Working code first.<br />
+            <span class="text-[var(--fg-3)]">Theory second.</span>
+          </h3>
+          <p class="mt-6 max-w-md text-sm leading-relaxed text-[var(--fg-2)]">
+            I prefer lightweight, inspectable, open systems over heavy defaults. Most of my work sits between AI
+            systems and Linux internals: agents that run on my own machine, tools that replace something I found too
+            heavy, and experiments that teach me how the thing actually works.
           </p>
-          <p>
-            Most of my work sits between <strong>AI systems</strong> and <strong>Linux internals</strong>: agents that
-            run on my own machine, tools that replace something I found too heavy, and small experiments that
-            teach me how the thing actually works.
-          </p>
-          <p>
-            I care about things that outlive the moment they were made — tools, notes, organizations, and the
-            people who can keep them running without me in the room.
-          </p>
-          <p>
-            I run my own Linux build: commercial <strong>Void Linux</strong> as a super-minimal base — the kernel and a
-            small foundation — with the rest of the system layered on top, the same way Ubuntu is built on Debian.
-          </p>
-          <p>
-            I also head web development at <strong>BroniqLabs</strong> and built
-            <a href="https://broniqlabs.com" target="_blank" rel="noopener" class="text-[var(--accent)]">broniqlabs.com</a>.
-          </p>
+          <div class="mt-8 border border-[var(--line)] bg-[var(--bg-2)] p-5">
+            <p class="font-mono text-[11px] leading-relaxed text-[var(--fg-2)]">
+              “If a tool limits me for no reason, I want to know what is underneath it.”
+            </p>
+            <p class="mt-3 font-mono text-[9px] uppercase tracking-[0.22em] text-[var(--fg-3)]">~/.void</p>
+          </div>
         </div>
 
-        <div class="terminal reveal min-w-0 overflow-hidden">
-          <div class="terminal-head">
-            <span class="dot bg-[var(--fg-3)]"></span>
-            <span class="dot bg-[var(--fg-3)]"></span>
-            <span class="dot bg-[var(--accent)]"></span>
-            <span class="ml-2 font-mono text-[10px] tracking-[0.2em] text-[var(--fg-3)]">~/.void</span>
+        <div>
+          <div class="prose-dim" data-reveal>
+            <p>
+              I'm <strong>VOID</strong> — a student, systems builder and co-founder of <strong>PX</strong>. I learn by
+              building: working code first, theory second. I care about things that outlive the moment they were made
+              — tools, notes, organizations, and the people who can keep them running without me in the room.
+            </p>
+            <p>
+              I run my own Linux build: commercial <strong>Void Linux</strong> as a super-minimal base — the kernel and
+              a small foundation — with the rest of the system layered on top, the same way Ubuntu is built on Debian.
+              That build is where most of my systems work starts.
+            </p>
+            <p>
+              I also head web development at <strong>BroniqLabs</strong> and built
+              <a href="https://broniqlabs.com" target="_blank" rel="noopener">broniqlabs.com</a>.
+            </p>
           </div>
-          <pre class="overflow-x-auto p-5 font-mono text-[12.5px] leading-relaxed text-[var(--fg-2)]"><code>{`role      student · systems builder · co-founder
+
+          <div class="terminal mt-8 min-w-0 overflow-hidden" data-reveal>
+            <div class="terminal-head flex items-center gap-2 border-b border-[var(--line)] px-4 py-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--fg-3)]"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--fg-3)]"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+              <span class="ml-2 font-mono text-[9px] tracking-[0.2em] text-[var(--fg-3)]">~/.void</span>
+            </div>
+            <pre class="overflow-x-auto p-5 font-mono text-[12px] leading-relaxed text-[var(--fg-2)]"><code>{`role      student · systems builder · co-founder
 org       PX  →  VOIDX (the half I lead)
-os        personal Linux · Void minimal base · Linux kernel
+os        personal Linux · Void minimal base · kernel
 machine   ThinkPad T490 · i7-8th · 16 GB
 focus     local-first AI · Linux internals · Rust
-principle if a tool limits me for no reason,
-          I want to know what is underneath it`}</code></pre>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 doctrine -->
-  <section id="doctrine" class="section border-t border-[var(--line)]">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="num">02</span>
-        <h2>doctrine</h2>
-      </div>
-
-      <ol class="max-w-3xl space-y-6">
-        {[
-          ['Question what exists.', 'Age, popularity, and authority are not arguments.'],
-          ['Understand before expanding.', 'Small working parts before enormous architectures.'],
-          ['Build alternatives.', 'When a tool refuses to be understood, investigate what it replaced.'],
-          ['Make privacy structural.', 'Not a promise — a property of the system.'],
-          ['Separate identity from contribution.', 'The work should be able to speak first.'],
-          ['Design for continuity.', 'A system that dies with its creator was a demo.'],
-          ['Build without guaranteed meaning.', 'The absence of universal purpose does not prevent deliberate creation.'],
-        ].map(([title, body], i) => (
-          <li class="reveal flex gap-5 border-l border-[var(--line)] pl-5">
-            <span class="mt-1 font-mono text-[11px] text-[var(--accent)]">{String(i + 1).padStart(2, '0')}</span>
-            <p class="text-[var(--fg-2)]">
-              <strong class="font-normal text-[var(--fg)]">{title}</strong> {body}
-            </p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- 03 lineage -->
-  <section id="lineage" class="section border-t border-[var(--line)]">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="num">03</span>
-        <h2>lineage</h2>
-      </div>
-
-      <div class="grid grid-cols-1 gap-12">
-        <div class="prose-dim reveal max-w-2xl">
-          <p>
-            <strong>PX is two halves. VOIDX is mine.</strong>
-          </p>
-          <p>
-            PX began as PS Foundation and became PX Organization — built by two founders who had worked
-            together for years. When one of them left for college, the split was not an ending. It was a
-            <strong>2.5-year time skip</strong>: two founders, two branches, growing separately on purpose,
-            each proving the model on their own terms.
-          </p>
-          <p>
-            I lead <strong>VOIDX</strong> — half of PX, not a side project and not a sub-brand. The other half
-            runs under <strong>pash</strong>. The recombination is already planned: not a merger back into the old
-            shape, but a <strong>third variant</strong> — the version that only exists because both halves grew up
-            first.
-          </p>
-        </div>
-
-        <div class="reveal">
-          <img src={asset('assets/lineage.svg')} alt="PX lineage diagram" class="w-full border border-[var(--line)]" />
-          <div class="mt-4 grid max-w-xl grid-cols-3 gap-px border border-[var(--line)] bg-[var(--line)] text-center">
-            {[
-              ['I', 'pash'],
-              ['II', 'voidx'],
-              ['III', 'planned'],
-            ].map(([n, who]) => (
-              <div class="bg-[var(--bg)] px-2 py-3">
-                <div class="font-mono text-[11px] text-[var(--accent)]">{n}</div>
-                <div class="label mt-1">{who}</div>
-              </div>
-            ))}
+builds    agents · native tools · realtime web
+principle understand the mechanism, then replace it`}</code></pre>
           </div>
         </div>
       </div>
+
+      <div class="mt-16" data-reveal>
+        <div class="mb-5 flex items-end justify-between gap-4">
+          <p class="label">doctrine · how I work</p>
+          <span class="hidden font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--fg-3)] sm:block">
+            07 rules
+          </span>
+        </div>
+        <ol class="grid grid-cols-1 gap-px border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+          {principles.map(([title, body], i) => (
+            <li class="group bg-[var(--bg)] p-5 transition-colors duration-300 hover:bg-[var(--bg-2)]">
+              <span class="font-mono text-[10px] text-[var(--accent)]">{String(i + 1).padStart(2, '0')}</span>
+              <p class="mt-3 text-sm text-[var(--fg-2)]">
+                <strong class="font-normal text-[var(--fg)]">{title}</strong> {body}
+              </p>
+            </li>
+          ))}
+          <li class="flex items-center bg-[var(--bg)] p-5">
+            <a
+              href="https://github.com/PX-VOID/void#readme"
+              target="_blank"
+              rel="noopener"
+              class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--fg-3)] transition-colors hover:text-[var(--accent)]"
+            >
+              read the long version ↗
+            </a>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <!-- 04 systems -->
-  <section id="systems" class="section border-t border-[var(--line)]">
+  <!-- 02 skills -->
+  <section id="skills" class="section section-line">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="num">04</span>
-        <h2>systems</h2>
+      <div class="section-head" data-reveal>
+        <div class="section-heading">
+          <span class="section-index">02</span>
+          <h2 class="section-title">skills</h2>
+        </div>
+        <span class="section-note">what I can actually do</span>
       </div>
 
-      <div>
-        {systems.map((s) => (
-          <div class="row-link reveal flex-col sm:flex-row">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-baseline gap-3">
+      <div class="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end" data-reveal>
+        <h3 class="display max-w-2xl text-4xl text-[var(--fg)] sm:text-5xl lg:text-6xl">
+          Not a list of logos.<br />
+          <span class="text-[var(--fg-3)]">A list of things I can ship.</span>
+        </h3>
+        <p class="max-w-md text-sm leading-relaxed text-[var(--fg-3)] lg:justify-self-end">
+          Every category below is backed by a repository you can open. The meters are honest tiers — core, working,
+          familiar — not a personality test.
+        </p>
+      </div>
+
+      <div class="skill-grid">
+        {skills.map((skill, i) => (
+          <article class="skill-card" data-reveal style={`--d:${i % 2}`}>
+            <div class="skill-top">
+              <span class="skill-glyph" aria-hidden="true">{skill.glyph}</span>
+              <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-[var(--fg-3)]">
+                {String(i + 1).padStart(2, '0')} / 06
+              </span>
+            </div>
+            <h4 class="skill-title">{skill.title}</h4>
+            <p class="skill-desc">{skill.desc}</p>
+
+            <div class="skill-list">
+              {skill.items.map(([name, tier, level], j) => (
+                <div class="skill-row">
+                  <div>
+                    <div class="flex items-baseline justify-between gap-3">
+                      <span class="skill-name">{name}</span>
+                      <span class="skill-tier">{tier}</span>
+                    </div>
+                    <div class="meter" aria-hidden="true">
+                      {[1, 2, 3, 4].map((seg) => (
+                        <i class={seg <= Number(level) ? 'on' : ''} style={`--d:${j}`} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div class="skill-proof">
+              <span>proof</span>
+              {skill.proof.map(([name, href]) => (
+                <a class="proof-link" href={href} target="_blank" rel="noopener">
+                  {name} ↗
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-10" data-reveal>
+        <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <p class="label">also in the toolbox</p>
+          <span class="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--fg-3)]">daily drivers + bench</span>
+        </div>
+        <div class="toolbox">
+          {toolbox.map((tool) => (
+            <span class="chip">{tool}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 systems -->
+  <section id="systems" class="systems section-line" data-systems>
+    <div class="systems-sticky">
+      <div class="wrap systems-head" data-reveal>
+        <div class="section-heading">
+          <span class="section-index">03</span>
+          <h2 class="section-title">systems</h2>
+        </div>
+        <span class="section-note">selected work · scroll sideways</span>
+      </div>
+
+      <div class="systems-viewport">
+        <div class="systems-track" data-systems-track>
+          {systems.map((s) => (
+            <article class="sys-card">
+              <div class="flex items-center justify-between gap-3">
+                <span class="sys-index">{s.n}</span>
+                <span class="chip chip-accent">{s.status}</span>
+              </div>
+
+              <div class="mt-6">
+                <span class="sys-kind">{s.kind}</span>
+                <h3 class="sys-name">{s.name}</h3>
+                <p class="sys-desc">{s.desc}</p>
+              </div>
+
+              <ul class="sys-points">
+                {s.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+
+              <div class="sys-stack">
+                {s.stack.map((tech) => (
+                  <span class="chip">{tech}</span>
+                ))}
+              </div>
+
+              <div class="sys-foot">
                 {s.url ? (
-                  <a href={s.url} target="_blank" rel="noopener" class="font-mono text-base text-[var(--fg)] hover:text-[var(--accent)]">
-                    {s.name}
+                  <a href={s.url} target="_blank" rel="noopener" class="sys-link">
+                    open repo <span aria-hidden="true">↗</span>
                   </a>
                 ) : (
-                  <span class="font-mono text-base text-[var(--fg)]">{s.name}</span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--fg-3)]">private build</span>
                 )}
-                <span class="label">{s.kind}</span>
+                {s.stars !== null && (
+                  <span class="font-mono text-[10px] text-[var(--fg-3)]" aria-label={`${s.stars} stars`}>
+                    ★ {s.stars}
+                  </span>
+                )}
               </div>
-              <p class="mt-1 max-w-xl text-sm text-[var(--fg-3)]">{s.desc}</p>
+            </article>
+          ))}
+
+          <article class="sys-card !bg-[var(--accent-soft)]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="sys-index">09</span>
+              <span class="chip chip-accent">more</span>
             </div>
-            <div class="shrink-0 font-mono text-[11px] text-[var(--fg-3)] sm:text-right">{s.stack}</div>
-          </div>
-        ))}
+            <div class="mt-6">
+              <span class="sys-kind">the rest of the bench</span>
+              <h3 class="sys-name">11 public repos.</h3>
+              <p class="sys-desc">
+                Score, VOIDX OS, the personal Linux build and the experiments that did not fit on this page. The
+                source is the portfolio.
+              </p>
+            </div>
+            <ul class="sys-points">
+              <li>score — CBSE Class 10 prep portal</li>
+              <li>VOIDX OS — the organization's operating layer</li>
+              <li>personal Void Linux build + dotfiles</li>
+              <li>hardware bench: ESP32, Arduino, Pi, LoRa</li>
+            </ul>
+            <div class="sys-foot">
+              <a href="https://github.com/PX-VOID?tab=repositories" target="_blank" rel="noopener" class="sys-link">
+                browse github <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
       </div>
 
-      <p class="mt-8 max-w-2xl text-sm text-[var(--fg-3)]">
-        Two agents are not three chat windows. Each has its own process, configuration, memory, and job. A
-        separate second brain is planned to connect them without collapsing them.
-      </p>
+      <div class="systems-progress" aria-hidden="true"><i data-systems-progress></i></div>
+      <div class="systems-hint">
+        <span>scroll to move sideways</span>
+        <span data-systems-count>08 systems + more</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 deep cuts -->
+  <section id="cuts" class="section section-line">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="section-heading">
+          <span class="section-index">04</span>
+          <h2 class="section-title">deep cuts</h2>
+        </div>
+        <span class="section-note">how the systems actually work</span>
+      </div>
+
+      <div class="case-stack">
+        {cases.map((c, i) => (
+          <article class="case" style={`--i:${i}`} data-reveal>
+            <div class="case-inner">
+              <div class="case-head">
+                <div>
+                  <span class="font-mono text-[10px] tracking-[0.22em] text-[var(--accent)]">{c.n} / 03</span>
+                  <h3 class="case-title">{c.title}</h3>
+                </div>
+                <a href={c.url} target="_blank" rel="noopener" class="btn-ghost !px-3 !py-2">
+                  source ↗
+                </a>
+              </div>
+
+              <div class="case-grid">
+                <div>
+                  <p class="case-desc">{c.desc}</p>
+                  <div class="mt-5 flex flex-wrap gap-1.5">
+                    {c.stack.map((tech) => (
+                      <span class="chip">{tech}</span>
+                    ))}
+                  </div>
+                  <div class="case-metrics">
+                    {c.metrics.map(([value, label]) => (
+                      <div class="case-metric">
+                        <b>{value}</b>
+                        <span>{label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="flow" aria-label={`${c.title} architecture`}>
+                  {c.flow.map(([n, title, sub], j) => (
+                    <>
+                      <div class="flow-node">
+                        <em>{n}</em>
+                        <div>
+                          <b>{title}</b>
+                          <small>{sub}</small>
+                        </div>
+                      </div>
+                      {j < c.flow.length - 1 && (
+                        <div class="flow-arrow" aria-hidden="true">
+                          →
+                        </div>
+                      )}
+                    </>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- 05 stack -->
-  <section id="stack" class="section border-t border-[var(--line)]">
+  <section id="stack" class="section section-line">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="num">05</span>
-        <h2>stack</h2>
+      <div class="section-head" data-reveal>
+        <div class="section-heading">
+          <span class="section-index">05</span>
+          <h2 class="section-title">stack</h2>
+        </div>
+        <span class="section-note">hover to pause</span>
       </div>
 
-      <div class="border border-[var(--line)]">
-        {stack.map(([k, v], i) => (
-          <div class={`grid gap-2 px-5 py-4 sm:grid-cols-[160px_1fr] ${i !== 0 ? 'border-t border-[var(--line)]' : ''}`}>
-            <span class="label pt-1">{k}</span>
-            <span class="font-mono text-[12.5px] text-[var(--fg-2)]">{v}</span>
-          </div>
-        ))}
+      <div class="mb-10 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_auto] lg:items-end" data-reveal>
+        <h3 class="display max-w-2xl text-4xl text-[var(--fg)] sm:text-5xl">
+          Chosen for leverage.<br />
+          <span class="text-[var(--fg-3)]">Kept because it works.</span>
+        </h3>
+        <p class="max-w-xs font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-[var(--fg-3)] lg:text-right">
+          languages / backend / ai / systems / hardware
+        </p>
       </div>
     </div>
-  </section>
 
-  <!-- 06 signal -->
-  <section id="timeline" class="section border-t border-[var(--line)]">
-    <div class="wrap">
-      <div class="section-head reveal flex items-center gap-3">
-        <span class="num">06</span>
-        <h2 class="text-[var(--fg)]">signal</h2>
-        <span class="ml-auto h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" aria-label="live"></span>
-      </div>
-
-      <p class="mb-8 text-sm text-[var(--fg-3)] max-w-2xl">
-        What’s on the air right now — across VOIDX, PX, and the bench.
-      </p>
-
-      <div class="max-w-3xl">
-        {timeline.map(([when, what, desc]) => (
-          <div class="reveal grid gap-2 border-b border-[var(--line)] py-6 sm:grid-cols-[90px_1fr]">
-            <span class="label pt-1 font-mono text-[11px] text-[var(--accent)]">{when}</span>
-            <div class="pl-2 border-l-2 border-[var(--accent)]">
-              <div class="text-[var(--fg)] font-mono text-[13px] leading-tight">{what}</div>
-              <p class="mt-1.5 text-sm text-[var(--fg-3)]">{desc}</p>
+    <div class="space-y-3" data-reveal>
+      {marqueeRows.map((row, i) => (
+        <div class="marquee">
+          <div class={`marquee-track ${i % 2 === 1 ? 'reverse' : ''}`}>
+            <div class="marquee-group">
+              {row.map((tech) => (
+                <span class="tech">{tech}</span>
+              ))}
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              {row.map((tech) => (
+                <span class="tech">{tech}</span>
+              ))}
             </div>
           </div>
-        ))}
+        </div>
+      ))}
+    </div>
 
-        <div class="mt-10 pt-8 border-t border-[var(--line)]">
-          <span class="label pt-1 font-mono text-[11px] text-[var(--fg-3)]">sources</span>
-          <div class="mt-2 flex flex-wrap gap-3 text-sm text-[var(--fg-2)]">
-            <a href="https://voidx-e4d9e.web.app" target="_blank" rel="noopener" class="hover:text-[var(--accent)] transition">voidx — official site</a>
-            <span class="text-[var(--fg-3)]">·</span>
-            <a href="https://broniqlabs.com" target="_blank" rel="noopener" class="hover:text-[var(--accent)] transition">broniq labs — head of web dev</a>
-            <span class="text-[var(--fg-3)]">·</span>
-            <a href="https://pxhyperclutch.site" target="_blank" rel="noopener" class="hover:text-[var(--accent)] transition">pxhyperclutch.site — PX flagship</a>
+    <div class="wrap mt-10" data-reveal>
+      <div class="grid grid-cols-1 gap-px border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          ['languages', 'Python · Rust · JavaScript · TypeScript · Bash · SQL · HTML/CSS · PHP'],
+          ['systems', 'Void Linux · runit · XBPS · glibc · GTK 4 · Btrfs · Docker'],
+          ['ai + data', 'Ollama · local LLMs · tool calling · agents · RAG · ChromaDB · ONNX'],
+          ['web + hardware', 'Astro · Tailwind · HTMX · WebRTC · Firebase · ESP32 · Pi · LoRa'],
+        ].map(([k, v]) => (
+          <div class="bg-[var(--bg)] p-5">
+            <div class="label mb-2">{k}</div>
+            <p class="font-mono text-[10.5px] leading-relaxed text-[var(--fg-2)]">{v}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 lineage -->
+  <section id="lineage" class="section section-line">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="section-heading">
+          <span class="section-index">06</span>
+          <h2 class="section-title">lineage</h2>
+        </div>
+        <span class="section-note">PX is two halves</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center">
+        <div class="prose-dim" data-reveal="left">
+          <p>
+            <strong>PX is two halves. VOIDX is mine.</strong>
+          </p>
+          <p>
+            PX began as PS Foundation and became PX Organization — built by two founders who had worked together for
+            years. When one of them left for college, the split was not an ending. It was a
+            <strong>2.5-year time skip</strong>: two founders, two branches, growing separately on purpose, each
+            proving the model on their own terms.
+          </p>
+          <p>
+            I lead <strong>VOIDX</strong> — half of PX, not a side project and not a sub-brand. The other half runs
+            under <strong>Pash</strong>. The recombination is already planned: not a merger back into the old shape,
+            but a <strong>third variant</strong> — the version that only exists because both halves grew up first.
+          </p>
+          <div class="branch-grid mt-7">
+            {[
+              ['I', 'Pash · first branch'],
+              ['II', 'VOIDX · my half'],
+              ['III', 'PX · planned'],
+            ].map(([n, label]) => (
+              <div class="branch">
+                <b>{n}</b>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="lineage-card" data-reveal="scale">
+          <img src={asset('assets/lineage.svg')} alt="PX lineage diagram: PS Foundation to PX to two branches to planned PX III" class="w-full" />
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-4">
+            <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--fg-3)]">ps foundation → px → iii</span>
+            <a
+              href="https://voidx-e4d9e.web.app"
+              target="_blank"
+              rel="noopener"
+              class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--fg-2)] transition-colors hover:text-[var(--accent)]"
+            >
+              voidx ↗
+            </a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- contact -->
-  <section class="section border-t border-[var(--line)]">
+  <!-- 07 signal -->
+  <section id="signal" class="section section-line">
     <div class="wrap">
-      <div class="reveal max-w-2xl">
-        <p class="label mb-6">07 · contact</p>
-        <h2 class="mb-6 font-mono text-3xl leading-tight sm:text-4xl">
-          Build something that<br />outlives the conversation.
-        </h2>
-        <p class="mb-8 text-[var(--fg-2)]">
-          Open to collaborations, research, and problems worth understanding. Email is the reliable channel.
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="mailto:px.void.00@gmail.com" class="btn">px.void.00@gmail.com</a>
-          <a href="https://github.com/PX-VOID" target="_blank" rel="noopener" class="btn-ghost">github</a>
-          <a href="https://github.com/PX-VOID/void" target="_blank" rel="noopener" class="btn-ghost">source</a>
-          <a href="https://broniqlabs.com" target="_blank" rel="noopener" class="btn-ghost">broniq labs</a>
-          <a href="https://pxhyperclutch.site" target="_blank" rel="noopener" class="btn-ghost">pxhyperclutch.site</a>
-          <a href="https://voidx-e4d9e.web.app" target="_blank" rel="noopener" class="btn-ghost">voidx</a>
+      <div class="section-head" data-reveal>
+        <div class="section-heading">
+          <span class="section-index">07</span>
+          <h2 class="section-title">signal</h2>
+          <span class="live-dot ml-1" aria-label="live"></span>
+        </div>
+        <span class="section-note">what is on the air right now</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_auto]">
+        <div class="timeline max-w-3xl">
+          {timeline.map(([when, what, desc], i) => (
+            <div class="timeline-item" data-reveal style={`--d:${i % 4}`}>
+              <span class="timeline-when">{when}</span>
+              <div class="timeline-body">
+                <h3>{what}</h3>
+                <p>{desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <aside class="hidden w-56 shrink-0 lg:block" data-reveal="left">
+          <p class="label mb-3">sources</p>
+          <div class="space-y-2">
+            {[
+              ['voidx', 'https://voidx-e4d9e.web.app'],
+              ['broniq labs', 'https://broniqlabs.com'],
+              ['pxhyperclutch', 'https://pxhyperclutch.site'],
+              ['github', 'https://github.com/PX-VOID'],
+            ].map(([name, href]) => (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener"
+                class="flex items-center justify-between border-b border-[var(--line)] py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--fg-3)] transition-colors hover:text-[var(--accent)]"
+              >
+                {name} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+          <p class="mt-6 text-xs leading-relaxed text-[var(--fg-3)]">
+            Open to collaborations, research, and problems worth understanding.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 contact -->
+  <section id="contact" class="contact section-line">
+    <div class="contact-glow" aria-hidden="true"></div>
+    <div class="wrap relative z-10">
+      <div class="mb-8 flex items-center gap-3" data-reveal>
+        <span class="section-index">08</span>
+        <span class="label">contact</span>
+      </div>
+
+      <h2 class="contact-title max-w-5xl" data-reveal>
+        Build something<br />
+        that outlives<br />
+        the conversation<span>.</span>
+      </h2>
+
+      <div class="mt-12 grid grid-cols-1 gap-10 border-t border-[var(--line)] pt-8 lg:grid-cols-[1fr_auto] lg:items-end" data-reveal>
+        <div>
+          <p class="max-w-lg text-[var(--fg-2)]">
+            Open to collaborations, research, and problems worth understanding. Email is the reliable channel. The
+            source is on GitHub.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="mailto:px.void.00@gmail.com" class="btn">px.void.00@gmail.com</a>
+            <a href="https://github.com/PX-VOID" target="_blank" rel="noopener" class="btn-ghost">github</a>
+            <a href="https://github.com/PX-VOID/void" target="_blank" rel="noopener" class="btn-ghost">this site's source</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-x-8 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--fg-3)]">
+          <a href="https://broniqlabs.com" target="_blank" rel="noopener" class="transition-colors hover:text-[var(--accent)]">broniq labs ↗</a>
+          <a href="https://pxhyperclutch.site" target="_blank" rel="noopener" class="transition-colors hover:text-[var(--accent)]">pxhyperclutch ↗</a>
+          <a href="https://voidx-e4d9e.web.app" target="_blank" rel="noopener" class="transition-colors hover:text-[var(--accent)]">voidx ↗</a>
+          <a href="https://github.com/PX-VOID?tab=repositories" target="_blank" rel="noopener" class="transition-colors hover:text-[var(--accent)]">repositories ↗</a>
         </div>
       </div>
     </div>
   </section>
+
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desktop = window.matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
+
+    const section = document.querySelector<HTMLElement>('[data-systems]');
+    const track = document.querySelector<HTMLElement>('[data-systems-track]');
+    const bar = document.querySelector<HTMLElement>('[data-systems-progress]');
+
+    let maxX = 0;
+    let ticking = false;
+
+    const measure = () => {
+      if (!section || !track) return;
+
+      if (!desktop.matches) {
+        section.style.height = '';
+        track.style.transform = '';
+        if (bar) bar.style.transform = 'scaleX(0)';
+        return;
+      }
+
+      maxX = Math.max(0, track.scrollWidth - window.innerWidth);
+      section.style.height = `${window.innerHeight + maxX}px`;
+      update();
+    };
+
+    const update = () => {
+      if (!section || !track || !desktop.matches) {
+        ticking = false;
+        return;
+      }
+
+      const rect = section.getBoundingClientRect();
+      const total = section.offsetHeight - window.innerHeight;
+      const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+
+      track.style.transform = `translate3d(${-progress * maxX}px, 0, 0)`;
+      if (bar) bar.style.transform = `scaleX(${progress})`;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure, { passive: true });
+    desktop.addEventListener('change', measure);
+    document.fonts?.ready.then(measure);
+    measure();
+
+    if (reduceMotion.matches && section) {
+      section.style.height = '';
+    }
+  </script>
 </Layout>

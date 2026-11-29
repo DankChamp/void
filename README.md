@@ -6,6 +6,7 @@
   <a href="https://px-void.github.io/void"><img alt="site" src="https://img.shields.io/badge/void-px-void.github.io%2Fvoid-0A0D0E?style=flat-square&labelColor=0A0D0E&logo=astro&logoColor=8AF5C0" /></a>
   <img alt="role" src="https://img.shields.io/badge/PX-co--founder-0A0D0E?style=flat-square&labelColor=0A0D0E" />
   <img alt="org" src="https://img.shields.io/badge/VOIDX-head-0A0D0E?style=flat-square&labelColor=0A0D0E" />
+  <img alt="repos" src="https://img.shields.io/badge/repos-11-0A0D0E?style=flat-square&labelColor=0A0D0E&logo=github&logoColor=8AF5C0" />
   <img alt="status" src="https://img.shields.io/badge/status-building-0A0D0E?style=flat-square&labelColor=0A0D0E&logo=gnometerminal&logoColor=8AF5C0" />
 </p>
 
@@ -21,6 +22,10 @@ I'm **VOID** — a student, systems builder, and co-founder of **PX**. I learn b
 working code first, theory second. I prefer lightweight, inspectable, open systems over
 heavy defaults, and I would rather understand a mechanism than accept it.
 
+Most of my work sits between **AI systems** and **Linux internals**: agents that run on my own
+machine, tools that replace something I found too heavy, and experiments that teach me how the
+thing actually works.
+
 I care about things that outlive the moment they were made — tools, notes, organizations,
 and the people who can keep them running without me in the room.
 
@@ -30,7 +35,7 @@ $ cat ~/.void
   org       PX  →  VOIDX (the half I lead)
   os        personal Linux · Void Linux minimal base · Linux kernel
   machine   ThinkPad T490 · i7-8th · 16 GB
-  focus     local-first AI · Linux internals · Rust · low-cost hardware
+  focus     local-first AI · Linux internals · Rust · realtime web
   principle if a tool limits me for no reason, I want to know what is underneath it
 ```
 
@@ -40,7 +45,130 @@ the same way Ubuntu is built on Debian. It is light, personal, and tuned to how 
 
 ---
 
-### <samp>02 · doctrine</samp>
+### <samp>02 · skills</samp>
+
+Not a list of logos. A list of things I can ship.
+
+| area | what I can actually do | proof |
+|---|---|---|
+| **AI systems** | Agent loops, tool calling, tiered memory, RAG, local inference, voice pipelines | [Emma](https://github.com/PX-VOID/emma) · [Luna](https://github.com/PX-VOID/luna) · [Aqua](https://github.com/PX-VOID/aqua) |
+| **Linux + systems** | Personal Void Linux build, runit, XBPS, kernel curiosity, GTK 4, Btrfs snapshots | [Nebula](https://github.com/PX-VOID/nebula-gtk) · personal OS |
+| **Backend + data** | FastAPI services, SQLite/SQLAlchemy, Postgres, provider integrations, CLI tooling | [Emma](https://github.com/PX-VOID/emma) · [modeldoctor](https://github.com/PX-VOID/modeldoctor) |
+| **Frontend + realtime** | Astro/Tailwind, HTML/CSS/JS, HTMX, WebRTC, Firebase, motion with restraint | [this site](https://github.com/PX-VOID/void) · [DevPair](https://github.com/PX-VOID/dev-pair) · ntxt |
+| **Systems programming** | Rust, GTK 4/libadwaita, process control, package-manager integration | [Nebula](https://github.com/PX-VOID/nebula-gtk) |
+| **Research + extraction** | Transcript-first extraction, document ingestion, vector search, ONNX, strict typing | [VOID OSINT](https://github.com/PX-VOID/VOID-OSINT-extractor) · [Aqua](https://github.com/PX-VOID/aqua) |
+
+```txt
+core       Python · FastAPI · SQLite · Ollama · agents · Linux (Void/runit/XBPS)
+working    Rust · JavaScript/TypeScript · GTK 4 · Postgres · Firebase · WebRTC · Astro
+familiar   ONNX · LoRa · PHP · low-level hardware
+```
+
+<details>
+<summary><samp>&nbsp;▸ the full toolbox</samp></summary>
+
+<br/>
+
+`Python` `Rust` `JavaScript` `TypeScript` `Bash` `SQL` `HTML/CSS` `PHP`
+`FastAPI` `SQLAlchemy` `SQLite` `Postgres` `Supabase` `Firebase` `Node.js`
+`Astro` `Tailwind` `HTMX` `Ollama` `ChromaDB` `ONNX` `Vosk` `Piper`
+`WebRTC` `GTK 4` `libadwaita` `XBPS` `runit` `Btrfs` `Docker`
+`ESP32` `Arduino` `Raspberry Pi` `LoRa`
+
+</details>
+
+---
+
+### <samp>03 · systems</samp>
+
+| system | what it is | stack | link |
+|---|---|---|---|
+| **Emma** | personal AI OS — 4-tier memory, voice, planning, scheduling | `Python` `FastAPI` `Ollama` `Vosk` `SQLite` | [repo](https://github.com/PX-VOID/emma) |
+| **Luna** | coding agent — tool calling, sessions, local-first orchestration | `Python` `SQLAlchemy` `LLM APIs` | [repo](https://github.com/PX-VOID/luna) |
+| **Aqua** | research + study — quizzes, knowledge capture, literature review | `Python` `ChromaDB` `ONNX` | [repo](https://github.com/PX-VOID/aqua) |
+| **Nebula** | GTK4/libadwaita XBPS frontend with Waypoint/Btrfs snapshot rollback | `Rust` `GTK 4` `libadwaita` `XBPS` | [repo](https://github.com/PX-VOID/nebula-gtk) |
+| **VOID OSINT** | transcript-first, source-grounded extraction workspace | `Python` `uv` `SQLite` `ruff` `mypy` | [repo](https://github.com/PX-VOID/VOID-OSINT-extractor) |
+| **modeldoctor** | probe any AI provider key, list models, verify each with a live call | `Node.js` `CLI` `REST` `Web UI` | [repo](https://github.com/PX-VOID/modeldoctor) |
+| **DevPair** | real-time pairing, shared sessions, AI pair programming | `HTML` `JS` `PHP` `Groq` | [repo](https://github.com/PX-VOID/dev-pair) |
+| **ntxt** | two-person realtime comms — presence, voice, video | `JS` `Firebase` `WebRTC` | private |
+| **VOIDX OS** | the operating layer of the organization | `React` `FastAPI` `Postgres` | private |
+| **Score** | CBSE Class 10 board-prep portal | `HTML` `static` `Render` | [repo](https://github.com/PX-VOID/score-frontend) |
+
+Two agents are not three chat windows. Each has its own process, configuration, memory,
+and job. A separate second brain is planned to connect them without collapsing them.
+
+---
+
+### <samp>04 · deep cuts</samp>
+
+**Emma — four tiers, one local brain.** A request is routed through working, episodic,
+semantic and archive memory before it reaches tools or a model. Context survives sessions
+without stuffing the whole history into a prompt.
+
+**Nebula — package management that can undo itself.** GTK 4 talks to XBPS, every transaction
+is paired with a Waypoint/Btrfs snapshot, and a bad upgrade becomes a rollback instead of a
+rebuild.
+
+**VOID OSINT — the transcript is the source of truth.** Multiple models can read a source,
+but none of them gets to be the authority on what it said. Every claim stays anchored to the
+transcript; the tooling is Python 3.11+, uv, strict mypy, and an offline-safe test suite.
+
+---
+
+### <samp>05 · stack</samp>
+
+```txt
+languages   Python · Rust · JavaScript · TypeScript · Bash · SQL · HTML/CSS · PHP
+systems     Void Linux · runit · XBPS · glibc · GTK 4 · Btrfs · Docker
+ai          Ollama · local LLMs · tool calling · agents · RAG · ChromaDB · ONNX · Vosk · Piper
+backend     FastAPI · SQLAlchemy · SQLite · Postgres · Supabase · Firebase · Node.js
+frontend    Astro · Tailwind · HTMX · WebRTC · HTML/CSS
+hardware    ThinkPad T490 · ESP32 · Arduino · Raspberry Pi · LoRa
+```
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-0A0D0E?style=flat-square&logo=python&logoColor=8AF5C0" />
+  <img src="https://img.shields.io/badge/Rust-0A0D0E?style=flat-square&logo=rust&logoColor=8AF5C0" />
+  <img src="https://img.shields.io/badge/JavaScript-0A0D0E?style=flat-square&logo=javascript&logoColor=8AF5C0" />
+  <img src="https://img.shields.io/badge/TypeScript-0A0D0E?style=flat-square&logo=typescript&logoColor=8AF5C0" />
+  <img src="https://img.shields.io/badge/Bash-0A0D0E?style=flat-square&logo=gnubash&logoColor=8AF5C0" />
+  <img src="https://img.shields.io/badge/Void_Linux-0A0D0E?style=flat-square&logo=linux&logoColor=8AF5C0" />
+  <img src="https://img.shields.io/badge/GTK_4-0A0D0E?style=flat-square&logo=gtk&logoColor=8AF5C0" />
+  <img src="https://img.shields.io/badge/FastAPI-0A0D0E?style=flat-square&logo=fastapi&logoColor=8AF5C0" />
+  <img src="https://img.shields.io/badge/Supabase-0A0D0E?style=flat-square&logo=supabase&logoColor=8AF5C0" />
+  <img src="https://img.shields.io/badge/Ollama-0A0D0E?style=flat-square&logo=ollama&logoColor=8AF5C0" />
+  <img src="https://img.shields.io/badge/Astro-0A0D0E?style=flat-square&logo=astro&logoColor=8AF5C0" />
+  <img src="https://img.shields.io/badge/HTMX-0A0D0E?style=flat-square&logo=htmx&logoColor=8AF5C0" />
+</p>
+
+---
+
+### <samp>06 · lineage</samp>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/PX-VOID/void/main/public/assets/lineage.svg" alt="PX lineage: PS Foundation → PX → two branches → planned PX III" width="100%" />
+</p>
+
+**PX is two halves. VOIDX is mine.**
+
+PX began as **PS Foundation**, then became **PX Organization** — built by two founders who
+had been working together for years. When one of them left for college, the split was not an
+ending. It was a **2.5-year time skip**: two founders, two branches, growing separately on
+purpose, each proving the model on their own terms.
+
+I lead **VOIDX** — half of PX, not a side project and not a sub-brand. The other half runs
+under **Pash**. The recombination is already planned: not a merger back into the old shape,
+but a **third variant** — the version that only exists because both halves grew up first.
+
+| | branch | lead | state |
+|---|---|---|---|
+| `I` | PX — first branch | **Pash** | growing independently |
+| `II` | **VOIDX** — second branch | **VOID** | growing independently · 50% of PX |
+| `III` | PX · III | both | planned recombination |
+
+---
+
+### <samp>07 · doctrine</samp>
 
 > **I.** Question what exists. Age, popularity, and authority are not arguments.
 
@@ -81,75 +209,7 @@ the same way Ubuntu is built on Debian. It is light, personal, and tuned to how 
 
 ---
 
-### <samp>03 · lineage</samp>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/PX-VOID/void/main/public/assets/lineage.svg" alt="PX lineage: PS Foundation → PX → two branches → planned PX III" width="100%" />
-</p>
-
-**PX is two halves. VOIDX is mine.**
-
-PX began as **PS Foundation**, then became **PX Organization** — built by two founders who
-had been working together for years. When one of them left for college, the split was not an
-ending. It was a **2.5-year time skip**: two founders, two branches, growing separately on
-purpose, each proving the model on their own terms.
-
-I lead **VOIDX** — half of PX, not a side project and not a sub-brand. The other half runs
-under **Hawk**. The recombination is already planned: not a merger back into the old shape,
-but a **third variant** — the version that only exists because both halves grew up first.
-
-| | branch | lead | state |
-|---|---|---|---|
-| `I` | PX — first branch | **Hawk** | growing independently |
-| `II` | **VOIDX** — second branch | **VOID** | growing independently · 50% of PX |
-| `III` | PX · III | both | planned recombination |
-
----
-
-### <samp>04 · systems</samp>
-
-| system | what it is | stack | link |
-|---|---|---|---|
-| **Emma** | personal AI OS — orchestration, memory, voice, scheduling | `Python` `FastAPI` `Ollama` `Vosk` | [repo](https://github.com/PX-VOID/emma) |
-| **Luna** | coding agent — tool calling, sessions, local-first | `Python` `SQLAlchemy` `LLM APIs` | [repo](https://github.com/PX-VOID/luna) |
-| **Aqua** | research → automation engine | `Python` `ChromaDB` `ONNX` | [repo](https://github.com/PX-VOID/aqua) |
-| **Nebula** | GTK4 / libadwaita frontend for XBPS | `Rust` `GTK 4` `libadwaita` | [repo](https://github.com/PX-VOID/nebula-gtk) |
-| **ntxt** | two-person realtime comms — voice, video, presence | `JS` `Firebase` `WebRTC` | private |
-| **DevPair** | collaborative task board + AI pair programming | `HTML` `JS` `PHP` `Groq` | [repo](https://github.com/PX-VOID/dev-pair) |
-| **VOIDX OS** | the operating layer of the organization | `React` `FastAPI` `Postgres` | private |
-
-<sub>Two agents are not three chat windows. Each has its own process, configuration, memory,
-and job. A separate second brain is planned to connect them without collapsing them.</sub>
-
----
-
-### <samp>05 · stack</samp>
-
-```txt
-languages   Python · JSON · Rust · Bash · HTML/CSS · a bit of TypeScript
-systems     Void Linux · runit · XBPS · glibc · GTK 4 · Docker
-ai          Ollama · local LLMs · tool calling · agents · RAG · neural networks
-backend     FastAPI · SQLite · Firebase · Supabase · JSON
-frontend    HTMX · HTML · CSS
-hardware    ThinkPad T490 · ESP32 · Arduino · Raspberry Pi · LoRa
-```
-
-<p align="left">
-  <img src="https://img.shields.io/badge/Python-0A0D0E?style=flat-square&logo=python&logoColor=8AF5C0" />
-  <img src="https://img.shields.io/badge/Rust-0A0D0E?style=flat-square&logo=rust&logoColor=8AF5C0" />
-  <img src="https://img.shields.io/badge/Bash-0A0D0E?style=flat-square&logo=gnubash&logoColor=8AF5C0" />
-  <img src="https://img.shields.io/badge/TypeScript-0A0D0E?style=flat-square&logo=typescript&logoColor=8AF5C0" />
-  <img src="https://img.shields.io/badge/Void_Linux-0A0D0E?style=flat-square&logo=linux&logoColor=8AF5C0" />
-  <img src="https://img.shields.io/badge/GTK_4-0A0D0E?style=flat-square&logo=gtk&logoColor=8AF5C0" />
-  <img src="https://img.shields.io/badge/FastAPI-0A0D0E?style=flat-square&logo=fastapi&logoColor=8AF5C0" />
-  <img src="https://img.shields.io/badge/Supabase-0A0D0E?style=flat-square&logo=supabase&logoColor=8AF5C0" />
-  <img src="https://img.shields.io/badge/Ollama-0A0D0E?style=flat-square&logo=ollama&logoColor=8AF5C0" />
-  <img src="https://img.shields.io/badge/HTMX-0A0D0E?style=flat-square&logo=htmx&logoColor=8AF5C0" />
-</p>
-
----
-
-### <samp>06 · signal</samp>
+### <samp>08 · signal</samp>
 
 <p align="center">
   <img height="150" src="https://github-readme-stats.vercel.app/api?username=PX-VOID&show_icons=true&hide_title=true&hide_border=true&count_private=true&include_all_commits=true&bg_color=0A0D0E&title_color=8AF5C0&icon_color=8AF5C0&text_color=8A9591&ring_color=8AF5C0" alt="stats" />
@@ -160,13 +220,37 @@ hardware    ThinkPad T490 · ESP32 · Arduino · Raspberry Pi · LoRa
   <img src="https://raw.githubusercontent.com/PX-VOID/void/output/github-snake-dark.svg" alt="contribution graph" width="100%" />
 </p>
 
+**On the air right now:** the VOIDX branch of PX, the planned PX · III recombination,
+modeldoctor, the VOID OSINT workspace, and the local-first agent ecosystem running on one
+ThinkPad instead of a rented server.
+
+---
+
+### <samp>09 · this site</samp>
+
+The portfolio is a scroll-driven Astro site. The hero parallaxes, sections reveal as they
+enter the viewport, skill meters animate in place, the systems wall moves horizontally with
+vertical scroll, and the stack runs as a marquee. No animation libraries — just
+`IntersectionObserver`, `requestAnimationFrame`, CSS transforms and a `prefers-reduced-motion`
+fallback that turns the whole thing into a static vertical page.
+
+```bash
+npm install
+npm run dev       # local dev
+npm run build     # static build to dist/
+npm run preview   # preview the build
+```
+
+Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
+The contribution snake is generated separately by `.github/workflows/snake.yml`.
+
+---
+
 <p align="center">
   <a href="https://px-void.github.io/void"><img alt="portfolio" src="https://img.shields.io/badge/read-the%20long%20version-8AF5C0?style=for-the-badge&labelColor=0A0D0E" /></a>
   <a href="https://github.com/PX-VOID?tab=repositories"><img alt="repos" src="https://img.shields.io/badge/browse-repositories-0A0D0E?style=for-the-badge&labelColor=0A0D0E" /></a>
   <a href="mailto:px.void.00@gmail.com"><img alt="mail" src="https://img.shields.io/badge/px.void.00%40gmail.com-0A0D0E?style=for-the-badge&logo=maildotru&logoColor=8AF5C0&labelColor=0A0D0E" /></a>
 </p>
-
-<br/>
 
 <p align="center">
   <a href="https://broniqlabs.com"><img alt="BroniqLabs" src="https://img.shields.io/badge/Broniqlabs-Head%20of%20Web%20Development-0A0D0E?style=flat-square&logo=ghost&logoColor=8AF5C0&labelColor=0A0D0E" /></a>

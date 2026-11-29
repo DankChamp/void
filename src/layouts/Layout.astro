@@ -1,8 +1,7 @@
 ---
 import '../styles/global.css';
-import type { AstroProps } from 'astro';
 
-interface Props extends AstroProps {
+interface Props {
   title: string;
   description?: string;
 }
@@ -11,22 +10,31 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 const asset = (p: string) => `${BASE === '/' ? '' : BASE}/${p}`;
 const {
   title,
-  description = 'VOID — student, systems builder, co-founder of PX. Local-first AI, Linux internals, Rust.',
+  description = 'VOID — student, systems builder, co-founder of PX. Local-first AI, Linux internals, Rust, agent systems.',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(asset('og-image.png'), Astro.site);
+const year = new Date().getFullYear();
+
+const nav = [
+  ['01', 'about', '#about'],
+  ['02', 'skills', '#skills'],
+  ['03', 'systems', '#systems'],
+  ['04', 'stack', '#stack'],
+  ['05', 'signal', '#signal'],
+];
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalURL} />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#07090A" />
+    <meta name="theme-color" content="#060809" />
     <meta property="og:site_name" content="VOID" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
@@ -43,58 +51,187 @@ const socialImage = new URL(asset('og-image.png'), Astro.site);
     <link rel="manifest" href={asset('manifest.json')} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body class="relative min-h-screen">
-    <div class="grid-bg" aria-hidden="true"></div>
+  <body class="relative min-h-screen antialiased">
+    <a href="#main" class="skip-link">skip to content</a>
 
-    <header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--bg)]/85 backdrop-blur">
-      <nav class="wrap flex h-14 items-center justify-between" aria-label="Main">
-        <a href={BASE} class="flex items-baseline gap-2">
-          <span class="font-mono text-sm font-bold tracking-[0.3em] text-[var(--fg)]">VOID</span>
-          <span class="hidden font-mono text-[10px] tracking-[0.2em] text-[var(--fg-3)] sm:inline">/ X IN THE VOID</span>
+    <div class="site-bg" aria-hidden="true"></div>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><i data-scroll-progress></i></div>
+
+    <header class="site-header">
+      <nav class="wrap flex h-16 items-center justify-between gap-6" aria-label="Main">
+        <a href={BASE} class="brand" aria-label="VOID — home">
+          <span class="brand-word">VOID</span>
+          <span class="brand-sub">/ x in the void</span>
         </a>
 
         <div class="hidden items-center gap-7 md:flex">
-          <a href="#about" class="nav-link">01 about</a>
-          <a href="#doctrine" class="nav-link">02 doctrine</a>
-          <a href="#lineage" class="nav-link">03 lineage</a>
-          <a href="#systems" class="nav-link">04 systems</a>
-          <a href="#stack" class="nav-link">05 stack</a>
+          {nav.map(([n, label, href]) => (
+            <a href={href} class="nav-link" data-nav={href.slice(1)}>
+              <span class="mr-1.5 text-[var(--accent-dim)]">{n}</span>{label}
+            </a>
+          ))}
         </div>
 
-        <div class="flex items-center gap-4">
-          <a href="https://github.com/PX-VOID" target="_blank" rel="noopener noreferrer" class="nav-link">github</a>
+        <div class="flex items-center gap-4 sm:gap-5">
+          <a
+            href="https://github.com/PX-VOID"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link">github</a
+          >
           <a href="mailto:px.void.00@gmail.com" class="nav-link hidden sm:inline">mail</a>
         </div>
       </nav>
+
+      <div class="border-t border-[var(--line)] md:hidden">
+        <div class="wrap flex items-center gap-4 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {nav.map(([n, label, href]) => (
+            <a href={href} class="nav-link shrink-0" data-nav={href.slice(1)}>
+              {label}
+            </a>
+          ))}
+          <a href="mailto:px.void.00@gmail.com" class="nav-link shrink-0">mail</a>
+        </div>
+      </div>
     </header>
 
-    <main class="relative z-10">
+    <main id="main" class="relative z-10">
       <slot />
     </main>
 
-    <footer class="footer">
+    <footer class="footer relative z-10">
       <div class="wrap flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <span class="font-mono text-[11px] tracking-[0.24em] text-[var(--fg-3)]">VOID · 2026</span>
-        <span class="font-mono text-[11px] tracking-[0.18em] text-[var(--fg-3)]">
+        <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--fg-3)]">VOID · {year}</span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--fg-3)]">
           astro · tailwind · github pages · void linux
         </span>
-        <a href="https://github.com/PX-VOID/void" class="nav-link">source</a>
+        <div class="flex items-center gap-5">
+          <a href="https://github.com/PX-VOID/void" target="_blank" rel="noopener" class="nav-link">source</a>
+          <a href="#main" class="nav-link">top ↑</a>
+        </div>
       </div>
     </footer>
 
+    <div class="hud" aria-hidden="true">
+      <span data-hud-section>00 / VOID</span>
+      <span class="hud-bar"><i data-hud-progress></i></span>
+      <span data-hud-percent>000%</span>
+    </div>
+
     <script>
+      const root = document.documentElement;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const finePointer = window.matchMedia('(pointer: fine)');
+
+      const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+      const hudBar = document.querySelector<HTMLElement>('[data-hud-progress]');
+      const hudPercent = document.querySelector<HTMLElement>('[data-hud-percent]');
+      const hudSection = document.querySelector<HTMLElement>('[data-hud-section]');
+      const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'));
+      const navLinks = Array.from(document.querySelectorAll<HTMLElement>('[data-nav]'));
+
+      let ticking = false;
+      let lastSection = '';
+
+      const setProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const y = window.scrollY;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+
+        root.style.setProperty('--scroll-y', String(y));
+        if (progressBar) progressBar.style.transform = `scaleX(${ratio})`;
+        if (hudBar) hudBar.style.transform = `scaleX(${ratio})`;
+        if (hudPercent) hudPercent.textContent = `${String(Math.round(ratio * 100)).padStart(3, '0')}%`;
+
+        const active = sections.find((section) => {
+          const rect = section.getBoundingClientRect();
+          return rect.top <= window.innerHeight * 0.42 && rect.bottom > window.innerHeight * 0.42;
+        });
+
+        if (active && active.id !== lastSection) {
+          lastSection = active.id;
+          const index = sections.indexOf(active) + 1;
+          if (hudSection) {
+            hudSection.textContent = `${String(index).padStart(2, '0')} / ${active.id.toUpperCase()}`;
+          }
+          navLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.dataset.nav === active.id);
+          });
+        }
+
+        ticking = false;
+      };
+
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(setProgress);
+        }
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      setProgress();
+
+      // reveal + counters
+      const animateCount = (el: HTMLElement) => {
+        if (el.dataset.done === 'true') return;
+        el.dataset.done = 'true';
+
+        const target = Number(el.dataset.count || 0);
+        const suffix = el.dataset.suffix || '';
+        const duration = reduceMotion.matches ? 0 : 1100;
+        const start = performance.now();
+
+        const tick = (now: number) => {
+          const t = duration === 0 ? 1 : Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = `${Math.round(target * eased)}${suffix}`;
+          if (t < 1) requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+      };
+
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            entry.target.querySelectorAll<HTMLElement>('[data-count]').forEach(animateCount);
+            if (entry.target.matches('[data-count]')) animateCount(entry.target as HTMLElement);
+            observer.unobserve(entry.target);
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+        { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
       );
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+
+      // counters that are not wrapped in a reveal element
+      document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+        if (!el.closest('[data-reveal]')) observer.observe(el);
+      });
+
+      // pointer spotlight
+      if (finePointer.matches && !reduceMotion.matches) {
+        let pointerFrame = 0;
+        window.addEventListener(
+          'pointermove',
+          (event) => {
+            if (pointerFrame) return;
+            pointerFrame = requestAnimationFrame(() => {
+              root.style.setProperty('--mx', `${(event.clientX / window.innerWidth) * 100}%`);
+              root.style.setProperty('--my', `${(event.clientY / window.innerHeight) * 100}%`);
+              pointerFrame = 0;
+            });
+          },
+          { passive: true }
+        );
+      }
     </script>
   </body>
 </html>
