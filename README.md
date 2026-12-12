@@ -216,35 +216,15 @@ but a **third variant** — the version that only exists because both halves gre
   <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=DankChamp&layout=compact&hide_border=true&bg_color=0A0D0E&title_color=8AF5C0&text_color=8A9591&langs_count=8" alt="top languages" />
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/DankChamp/void/output/github-snake-dark.svg" alt="contribution graph" width="100%" />
-</p>
-
 **On the air right now:** the VOIDX branch of PX, the planned PX · III recombination,
 modeldoctor, the VOID OSINT workspace, and the local-first agent ecosystem running on one
 ThinkPad instead of a rented server.
 
----
-
-### <samp>09 · this site</samp>
-
-The portfolio is a scroll-driven Astro site. The hero parallaxes, sections reveal as they
-enter the viewport, skill meters animate in place, the systems wall moves horizontally with
-vertical scroll, and the stack runs as a marquee. No animation libraries — just
-`IntersectionObserver`, `requestAnimationFrame`, CSS transforms and a `prefers-reduced-motion`
-fallback that turns the whole thing into a static vertical page.
-
-```bash
-npm install
-npm run dev       # local dev
-npm run build     # static build to dist/
-npm run preview   # preview the build
-```
-
-Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
-The contribution snake is generated separately by `.github/workflows/snake.yml`.
+**Currently building:** VOID READER v3 (ESP32 desk robot), VOID OS (personal Linux), and
+the second brain to connect Emma, Luna, and Aqua without collapsing them.
 
 ---
+
 
 <p align="center">
   <a href="https://dankchamp.github.io/void"><img alt="portfolio" src="https://img.shields.io/badge/read-the%20long%20version-8AF5C0?style=for-the-badge&labelColor=0A0D0E" /></a>
