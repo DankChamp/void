@@ -94,6 +94,16 @@ familiar   ONNX · LoRa · PHP · low-level hardware
 | **VOIDX OS** | the operating layer of the organization | `React` `FastAPI` `Postgres` | private |
 | **Score** | CBSE Class 10 board-prep portal | `HTML` `static` `Render` | [repo](https://github.com/PX-VOID/score-frontend) |
 
+**Internal (VOIDX).** Private systems in active development inside the organization.
+
+| system | what it is | state |
+|---|---|---|
+| **Aether** | distributed cognition framework for autonomous decision-making | Alpha · 4 members |
+| **Monolith** | self-healing infrastructure primitives for resilient networks | Beta · 3 members |
+| **Signal Path** | encrypted, metadata-resistant comms for high-latency links | Prototype · 2 members |
+| **Atlas** | semantic knowledge graph for research artifacts and institutional memory | Production · 5 members |
+| **Drift** | multi-agent simulation for testing coordination protocols | Research · 3 members |
+
 Two agents are not three chat windows. Each has its own process, configuration, memory,
 and job. A separate second brain is planned to connect them without collapsing them.
 
@@ -216,11 +226,8 @@ but a **third variant** — the version that only exists because both halves gre
 </p>
 
 <p align="center">
+  <img height="150" src="https://github-readme-stats.vercel.app/api?username=PX-VOID&show_icons=true&hide_border=true&bg_color=0A0D0E&title_color=8AF5C0&icon_color=8AF5C0&text_color=8A9591" alt="stats" />
   <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=PX-VOID&layout=compact&hide_border=true&bg_color=0A0D0E&title_color=8AF5C0&text_color=8A9591&langs_count=8" alt="top languages" />
-</p>
-
-<p align="center">
-  <img src="https://readme-jokes.vercel.app/api?theme=dark&bgColor=%230A0D0E&qColor=%238AF5C0&aColor=%238A9591" alt="dev joke" />
 </p>
 
 **On the air right now:** the VOIDX branch of PX, the planned PX · III recombination,
