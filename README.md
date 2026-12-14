@@ -212,8 +212,15 @@ but a **third variant** — the version that only exists because both halves gre
 ### <samp>08 · signal</samp>
 
 <p align="center">
-  <img height="150" src="https://github-readme-stats.vercel.app/api?username=PX-VOID&show_icons=true&hide_title=true&hide_border=true&count_private=true&include_all_commits=true&bg_color=0A0D0E&title_color=8AF5C0&icon_color=8AF5C0&text_color=8A9591&ring_color=8AF5C0" alt="stats" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&pause=1200&color=8AF5C0&center=true&vCenter=true&width=520&lines=VOID+%C2%B7+systems+builder+%C2%B7+local-first;build+things+%C2%B7+understand+how+they+work;one+ThinkPad+%C2%B7+no+rented+server" alt="typing" />
+</p>
+
+<p align="center">
   <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=PX-VOID&layout=compact&hide_border=true&bg_color=0A0D0E&title_color=8AF5C0&text_color=8A9591&langs_count=8" alt="top languages" />
+</p>
+
+<p align="center">
+  <img src="https://readme-jokes.vercel.app/api?theme=dark&bgColor=%230A0D0E&qColor=%238AF5C0&aColor=%238A9591" alt="dev joke" />
 </p>
 
 **On the air right now:** the VOIDX branch of PX, the planned PX · III recombination,
