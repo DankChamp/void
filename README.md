@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://px-void.github.io/void"><img alt="site" src="https://img.shields.io/badge/void-px-void.github.io%2Fvoid-0A0D0E?style=flat-square&labelColor=0A0D0E&logo=astro&logoColor=8AF5C0" /></a>
+  <a href="https://px-void.github.io/void"><img alt="site" src="https://img.shields.io/badge/void-px--void.github.io-0A0D0E?style=flat-square&labelColor=0A0D0E&logo=astro&logoColor=8AF5C0" /></a>
   <img alt="role" src="https://img.shields.io/badge/PX-co--founder-0A0D0E?style=flat-square&labelColor=0A0D0E" />
   <img alt="org" src="https://img.shields.io/badge/VOIDX-leader-0A0D0E?style=flat-square&labelColor=0A0D0E" />
   <img alt="repos" src="https://img.shields.io/badge/dynamic/json?url=https://api.github.com/users/PX-VOID&query=$.public_repos&label=repos&color=0A0D0E&style=flat-square&labelColor=0A0D0E&logo=github&logoColor=8AF5C0" />
