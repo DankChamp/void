@@ -7,7 +7,6 @@
   <img alt="role" src="https://img.shields.io/badge/PX-co--founder-0A0D0E?style=flat-square&labelColor=0A0D0E" />
   <img alt="org" src="https://img.shields.io/badge/VOIDX-leader-0A0D0E?style=flat-square&labelColor=0A0D0E" />
   <img alt="repos" src="https://img.shields.io/badge/dynamic/json?url=https://api.github.com/users/PX-VOID&query=$.public_repos&label=repos&color=0A0D0E&style=flat-square&labelColor=0A0D0E&logo=github&logoColor=8AF5C0" />
-  <img alt="stars" src="https://img.shields.io/github/stars/PX-VOID?style=flat-square&label=stars&color=0A0D0E&labelColor=0A0D0E&logo=github&logoColor=8AF5C0" />
   <img alt="status" src="https://img.shields.io/badge/status-building-0A0D0E?style=flat-square&labelColor=0A0D0E&logo=gnometerminal&logoColor=8AF5C0" />
 </p>
 
