@@ -5,8 +5,9 @@
 <p align="center">
   <a href="https://px-void.github.io/void"><img alt="site" src="https://img.shields.io/badge/void-px-void.github.io%2Fvoid-0A0D0E?style=flat-square&labelColor=0A0D0E&logo=astro&logoColor=8AF5C0" /></a>
   <img alt="role" src="https://img.shields.io/badge/PX-co--founder-0A0D0E?style=flat-square&labelColor=0A0D0E" />
-  <img alt="org" src="https://img.shields.io/badge/VOIDX-head-0A0D0E?style=flat-square&labelColor=0A0D0E" />
-  <img alt="repos" src="https://img.shields.io/badge/repos-11-0A0D0E?style=flat-square&labelColor=0A0D0E&logo=github&logoColor=8AF5C0" />
+  <img alt="org" src="https://img.shields.io/badge/VOIDX-leader-0A0D0E?style=flat-square&labelColor=0A0D0E" />
+  <img alt="repos" src="https://img.shields.io/badge/dynamic/json?url=https://api.github.com/users/PX-VOID&query=$.public_repos&label=repos&color=0A0D0E&style=flat-square&labelColor=0A0D0E&logo=github&logoColor=8AF5C0" />
+  <img alt="stars" src="https://img.shields.io/github/stars/PX-VOID?style=flat-square&label=stars&color=0A0D0E&labelColor=0A0D0E&logo=github&logoColor=8AF5C0" />
   <img alt="status" src="https://img.shields.io/badge/status-building-0A0D0E?style=flat-square&labelColor=0A0D0E&logo=gnometerminal&logoColor=8AF5C0" />
 </p>
 
@@ -83,16 +84,16 @@ familiar   ONNX · LoRa · PHP · low-level hardware
 
 | system | what it is | stack | link |
 |---|---|---|---|
-| **Emma** | personal AI OS — 4-tier memory, voice, planning, scheduling | `Python` `FastAPI` `Ollama` `Vosk` `SQLite` | [repo](https://github.com/PX-VOID/emma) |
-| **Luna** | coding agent — tool calling, sessions, local-first orchestration | `Python` `SQLAlchemy` `LLM APIs` | [repo](https://github.com/PX-VOID/luna) |
-| **Aqua** | research + study — quizzes, knowledge capture, literature review | `Python` `ChromaDB` `ONNX` | [repo](https://github.com/PX-VOID/aqua) |
-| **Nebula** | GTK4/libadwaita XBPS frontend with Waypoint/Btrfs snapshot rollback | `Rust` `GTK 4` `libadwaita` `XBPS` | [repo](https://github.com/PX-VOID/nebula-gtk) |
-| **VOID OSINT** | transcript-first, source-grounded extraction workspace | `Python` `uv` `SQLite` `ruff` `mypy` | [repo](https://github.com/PX-VOID/VOID-OSINT-extractor) |
-| **modeldoctor** | probe any AI provider key, list models, verify each with a live call | `Node.js` `CLI` `REST` `Web UI` | [repo](https://github.com/PX-VOID/modeldoctor) |
-| **DevPair** | real-time pairing, shared sessions, AI pair programming | `HTML` `JS` `PHP` `Groq` | [repo](https://github.com/PX-VOID/dev-pair) |
+| **Emma** | personal AI OS — 4-tier memory, voice, planning, scheduling | `Python` `FastAPI` `Ollama` `Vosk` `SQLite` | [repo](https://github.com/PX-VOID/emma) ![stars](https://img.shields.io/github/stars/PX-VOID/emma?style=flat-square&label=&color=8AF5C0&labelColor=0A0D0E) |
+| **Luna** | coding agent — tool calling, sessions, local-first orchestration | `Python` `SQLAlchemy` `LLM APIs` | [repo](https://github.com/PX-VOID/luna) ![stars](https://img.shields.io/github/stars/PX-VOID/luna?style=flat-square&label=&color=8AF5C0&labelColor=0A0D0E) |
+| **Aqua** | research + study — quizzes, knowledge capture, literature review | `Python` `ChromaDB` `ONNX` | [repo](https://github.com/PX-VOID/aqua) ![stars](https://img.shields.io/github/stars/PX-VOID/aqua?style=flat-square&label=&color=8AF5C0&labelColor=0A0D0E) |
+| **Nebula** | GTK4/libadwaita XBPS frontend with Waypoint/Btrfs snapshot rollback | `Rust` `GTK 4` `libadwaita` `XBPS` | [repo](https://github.com/PX-VOID/nebula-gtk) ![stars](https://img.shields.io/github/stars/PX-VOID/nebula-gtk?style=flat-square&label=&color=8AF5C0&labelColor=0A0D0E) |
+| **VOID OSINT** | transcript-first, source-grounded extraction workspace | `Python` `uv` `SQLite` `ruff` `mypy` | [repo](https://github.com/PX-VOID/VOID-OSINT-extractor) ![stars](https://img.shields.io/github/stars/PX-VOID/VOID-OSINT-extractor?style=flat-square&label=&color=8AF5C0&labelColor=0A0D0E) |
+| **modeldoctor** | probe any AI provider key, list models, verify each with a live call | `Node.js` `CLI` `REST` `Web UI` | [repo](https://github.com/PX-VOID/modeldoctor) ![stars](https://img.shields.io/github/stars/PX-VOID/modeldoctor?style=flat-square&label=&color=8AF5C0&labelColor=0A0D0E) |
+| **DevPair** | real-time pairing, shared sessions, AI pair programming | `HTML` `JS` `PHP` `Groq` | [repo](https://github.com/PX-VOID/dev-pair) ![stars](https://img.shields.io/github/stars/PX-VOID/dev-pair?style=flat-square&label=&color=8AF5C0&labelColor=0A0D0E) |
 | **ntxt** | two-person realtime comms — presence, voice, video | `JS` `Firebase` `WebRTC` | private |
 | **VOIDX OS** | the operating layer of the organization | `React` `FastAPI` `Postgres` | private |
-| **Score** | CBSE Class 10 board-prep portal | `HTML` `static` `Render` | [repo](https://github.com/PX-VOID/score-frontend) |
+| **Score** | CBSE Class 10 board-prep portal | `HTML` `static` `Render` | [repo](https://github.com/PX-VOID/score-frontend) ![stars](https://img.shields.io/github/stars/PX-VOID/score-frontend?style=flat-square&label=&color=8AF5C0&labelColor=0A0D0E) |
 
 **Internal (VOIDX).** Private systems in active development inside the organization.
 

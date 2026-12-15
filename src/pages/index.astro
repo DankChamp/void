@@ -1,11 +1,33 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+// Pull live GitHub data at build time so stats and star counts stay current.
+let publicRepos = 12;
+const starsMap: Record<string, number> = {};
+try {
+  const userRes = await fetch('https://api.github.com/users/PX-VOID', {
+    headers: { 'User-Agent': 'void-portfolio' },
+  });
+  if (userRes.ok) {
+    const u = (await userRes.json()) as { public_repos?: number };
+    if (typeof u.public_repos === 'number') publicRepos = u.public_repos;
+  }
+  const reposRes = await fetch('https://api.github.com/users/PX-VOID/repos?per_page=100', {
+    headers: { 'User-Agent': 'void-portfolio' },
+  });
+  if (reposRes.ok) {
+    const repos = (await reposRes.json()) as Array<{ name: string; stargazers_count: number }>;
+    for (const r of repos) starsMap[String(r.name).toLowerCase()] = r.stargazers_count;
+  }
+} catch {
+  // Fall back to the hardcoded values above.
+}
+
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 const asset = (p: string) => `${BASE === '/' ? '' : BASE}/${p}`;
 
 const stats = [
-  { value: 11, suffix: '', label: 'public repos', note: 'shipped and inspectable' },
+  { value: publicRepos, suffix: '', label: 'public repos', note: 'shipped and inspectable' },
   { value: 3, suffix: '', label: 'local agents', note: 'Emma · Luna · Aqua' },
   { value: 13, suffix: '+', label: 'AI providers', note: 'audited by modeldoctor' },
   { value: 4, suffix: '', label: 'memory tiers', note: 'inside Emma' },
@@ -272,6 +294,14 @@ const systems = [
   },
 ];
 
+// Refresh star counts from GitHub where available.
+for (const s of systems) {
+  if (s.url) {
+    const repo = s.url.split('/').pop()?.toLowerCase();
+    if (repo && typeof starsMap[repo] === 'number') s.stars = starsMap[repo];
+  }
+}
+
 const cases = [
   {
     n: '01',
@@ -385,7 +415,7 @@ const principles = [
       <div class="mt-9 max-w-2xl">
         <p class="hero-lead">
           I build <em>local-first AI systems</em>, <em>Linux tooling</em> and <em>interfaces that stay out of the
-          way</em>. Co-founder of PX, head of VOIDX, head of web development at BroniqLabs.
+          way</em>. Co-founder of PX, leader of VOIDX, head of web development at BroniqLabs.
         </p>
       </div>
 
@@ -432,7 +462,7 @@ const principles = [
       <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <span class="label">at a glance</span>
         <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--fg-3)]">
-          pulled from github.com/PX-VOID · 11.2026
+          pulled from github.com/PX-VOID · {new Date().toLocaleDateString('en-US', { month: '2-digit', year: 'numeric' })}
         </span>
       </div>
       <div class="stat-grid" data-reveal>
@@ -687,7 +717,7 @@ principle understand the mechanism, then replace it`}</code></pre>
             </div>
             <div class="mt-6">
               <span class="sys-kind">the rest of the bench</span>
-              <h3 class="sys-name">11 public repos.</h3>
+              <h3 class="sys-name">{publicRepos} public repos.</h3>
               <p class="sys-desc">
                 Score, VOIDX OS, the personal Linux build and the experiments that did not fit on this page. The
                 source is the portfolio.
